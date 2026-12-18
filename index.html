@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <title>Cerita Penjualan — Ringkasan Bisnis</title>
+  <title>Sillage Mystique — Dashboard Parfum Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -71,19 +71,19 @@
 <body>
   <main class="page">
     <div class="topline">
-      <div class="brand"><span class="brand-mark">↗</span> Ruang Niaga</div>
+      <div class="brand"><span class="brand-mark">✦</span> Sillage Mystique</div>
       <div class="period">JAN — JUN&nbsp; 2025</div>
     </div>
 
     <header class="hero">
-      <p class="eyebrow">Dashboard bisnis</p>
+      <p class="eyebrow">Dashboard Parfum Store</p>
       <h1>Cerita Penjualan</h1>
-      <p class="intro">Lihat perkembangan penjualan dan pelanggan tokomu dalam satu tempat.</p>
+      <p class="intro">Pantau penjualan parfum dan kenali aroma favorit pelangganmu.</p>
     </header>
 
     <section class="stats" aria-label="Ringkasan kinerja">
       <article class="stat">
-        <div class="stat-label"><span class="stat-icon">↗</span> Total penjualan</div>
+        <div class="stat-label"><span class="stat-icon">↗</span> Total penjualan parfum</div>
         <div class="stat-value">Rp 765 jt <span class="stat-note">↑ 18,4%</span></div>
       </article>
       <article class="stat">
@@ -99,22 +99,22 @@
     <section class="grid" aria-label="Grafik penjualan">
       <article class="card">
         <div class="card-head">
-          <div><h2>Penjualan bulanan</h2><p class="card-desc">Performa penjualan dari Januari hingga Juni</p></div>
+          <div><h2>Penjualan parfum bulanan</h2><p class="card-desc">Performa penjualan dari Januari hingga Juni</p></div>
           <span class="tag">PENJUALAN</span>
         </div>
         <div class="canvas-wrap"><canvas id="barChart" aria-label="Grafik batang penjualan bulanan"></canvas></div>
       </article>
       <article class="card">
         <div class="card-head">
-          <div><h2>Tren pengunjung</h2><p class="card-desc">Jumlah pengunjung toko setiap bulan</p></div>
+          <div><h2>Tren pelanggan</h2><p class="card-desc">Jumlah pelanggan yang mengunjungi toko setiap bulan</p></div>
           <span class="tag">PENGUNJUNG</span>
         </div>
         <div class="canvas-wrap"><canvas id="lineChart" aria-label="Grafik tren pengunjung"></canvas></div>
       </article>
       <article class="card wide">
         <div class="card-head">
-          <div><h2>Penjualan per kategori</h2><p class="card-desc">Kontribusi setiap kategori terhadap penjualan</p></div>
-          <span class="tag">KATEGORI PRODUK</span>
+          <div><h2>Aroma favorit</h2><p class="card-desc">Kontribusi setiap keluarga aroma terhadap penjualan</p></div>
+          <span class="tag">KELUARGA AROMA</span>
         </div>
         <div class="pie-wrap"><canvas id="pieChart" aria-label="Diagram kategori produk"></canvas></div>
       </article>
@@ -160,7 +160,7 @@
 
     new Chart(document.getElementById('pieChart'), {
       type: 'doughnut',
-      data: { labels: ['Sembako', 'Minuman', 'Snack', 'Alat Tulis'], datasets: [{ data: [40, 25, 20, 15],
+      data: { labels: ['Floral', 'Oud & Musk', 'Fresh', 'Gourmand'], datasets: [{ data: [40, 25, 20, 15],
         backgroundColor: ['#5268e8', '#26a985', '#f5b942', '#a184ed'], borderColor: '#fff', borderWidth: 4, hoverOffset: 7 }] },
       options: { ...commonOptions, cutout: '62%', plugins: { ...commonOptions.plugins,
         legend: { display: true, position: 'bottom', labels: { color: '#66738a', padding: 19, usePointStyle: true, pointStyle: 'circle', font: chartFont } },
