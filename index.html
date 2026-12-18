@@ -53,8 +53,8 @@
     h2 { margin: 0; font: 700 15px 'Manrope', sans-serif; letter-spacing: -.25px; }
     .card-desc { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
     .tag { padding: 6px 9px; color: #718098; background: #f5f7fa; border-radius: 7px; font-size: 10px; font-weight: 700; white-space: nowrap; }
-    .canvas-wrap { position: relative; height: 245px; }
-    .pie-wrap { position: relative; height: 245px; max-width: 440px; margin: 0 auto; }
+    .canvas-wrap { position: relative; height: 270px; }
+    .pie-wrap { position: relative; height: 290px; max-width: 440px; margin: 0 auto; }
     footer { margin-top: 23px; color: #9aa4b5; text-align: center; font-size: 10px; }
     @media (max-width: 700px) {
       body { padding: 25px 15px 35px; }
@@ -64,7 +64,8 @@
       .stat-value { margin-top: 7px; }
       .grid { grid-template-columns: 1fr; }
       .card.wide { grid-column: auto; }
-      .canvas-wrap, .pie-wrap { height: 230px; }
+      .canvas-wrap { height: 250px; }
+      .pie-wrap { height: 270px; }
     }
   </style>
 </head>
@@ -123,10 +124,13 @@
   </main>
 
   <script>
+    // ===== DATA (tugas 1: data sendiri) =====
     const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'];
     const penjualan = [85, 110, 95, 140, 175, 160];
     const pengunjung = [600, 850, 720, 1100, 1350, 1250];
+
     const chartFont = { family: 'DM Sans', size: 11 };
+    const titleStyle = { display: true, color: '#17243b', font: { family: 'Manrope', size: 13, weight: '700' }, padding: { bottom: 12 } };
     const axisStyle = {
       border: { display: false },
       grid: { color: '#eef1f6', drawTicks: false },
@@ -141,28 +145,40 @@
       }
     };
 
+    // 1. BAR CHART
     new Chart(document.getElementById('barChart'), {
       type: 'bar',
       data: { labels: bulan, datasets: [{ label: 'Penjualan (juta rupiah)', data: penjualan,
+        // tugas 2: warna diganti
         backgroundColor: ['#dce1ff', '#cbd2ff', '#dce1ff', '#cbd2ff', '#5268e8', '#cbd2ff'],
         borderRadius: 7, borderSkipped: false, maxBarThickness: 34 }] },
-      options: { ...commonOptions, scales: { x: { ...axisStyle, grid: { display: false } }, y: { ...axisStyle, beginAtZero: true, ticks: { ...axisStyle.ticks, callback: value => `${value}` } } } }
+      options: { ...commonOptions,
+        plugins: { ...commonOptions.plugins,
+          // tugas 3: judul chart
+          title: { ...titleStyle, text: 'Penjualan Parfum Bulanan (juta rupiah)' } },
+        scales: { x: { ...axisStyle, grid: { display: false } }, y: { ...axisStyle, beginAtZero: true } } }
     });
 
+    // 2. LINE CHART
     new Chart(document.getElementById('lineChart'), {
       type: 'line',
       data: { labels: bulan, datasets: [{ label: 'Pengunjung', data: pengunjung,
         borderColor: '#159d75', backgroundColor: 'rgba(21, 157, 117, .10)',
         pointBackgroundColor: '#fff', pointBorderColor: '#159d75', pointBorderWidth: 2,
         pointRadius: 4, pointHoverRadius: 6, borderWidth: 2.5, tension: .38, fill: true }] },
-      options: { ...commonOptions, scales: { x: { ...axisStyle, grid: { display: false } }, y: { ...axisStyle, beginAtZero: true } } }
+      options: { ...commonOptions,
+        plugins: { ...commonOptions.plugins,
+          title: { ...titleStyle, text: 'Tren Pengunjung Toko per Bulan' } },
+        scales: { x: { ...axisStyle, grid: { display: false } }, y: { ...axisStyle, beginAtZero: true } } }
     });
 
+    // 3. PIE / DOUGHNUT CHART
     new Chart(document.getElementById('pieChart'), {
       type: 'doughnut',
       data: { labels: ['Floral', 'Oud & Musk', 'Fresh', 'Gourmand'], datasets: [{ data: [40, 25, 20, 15],
         backgroundColor: ['#5268e8', '#26a985', '#f5b942', '#a184ed'], borderColor: '#fff', borderWidth: 4, hoverOffset: 7 }] },
       options: { ...commonOptions, cutout: '62%', plugins: { ...commonOptions.plugins,
+        title: { ...titleStyle, text: 'Proporsi Penjualan per Keluarga Aroma (%)' },
         legend: { display: true, position: 'bottom', labels: { color: '#66738a', padding: 19, usePointStyle: true, pointStyle: 'circle', font: chartFont } },
         tooltip: { ...commonOptions.plugins.tooltip, callbacks: { label: context => ` ${context.label}: ${context.raw}%` } }
       } }
